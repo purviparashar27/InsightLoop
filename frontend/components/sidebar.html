@@ -1,0 +1,284 @@
+<!--
+  InsightLoop — Sidebar Component
+  ================================
+  Injected into every authenticated page via loadComponent().
+  Uses Lucide icons (loaded by the parent page's <script> tag).
+  
+  Active link highlighting:
+    The inline <script> at the bottom reads window.location.pathname
+    and adds the "active" class to the matching <a> tag.
+    
+  Logout:
+    Calls config.js → logout() via dynamic import to avoid coupling.
+-->
+<aside class="sidebar" id="sidebar">
+
+  <!-- ── Brand / Logo ───────────────────────────────────────────────────── -->
+  <div class="sidebar-header">
+    <a href="dashboard.html" class="sidebar-logo">
+      <img src="../assets/images/logo.png" alt="InsightLoop" width="32" height="32">
+      <span class="sidebar-brand">Insight<span class="text-gradient">Loop</span></span>
+    </a>
+  </div>
+
+  <!-- ── Navigation Links ───────────────────────────────────────────────── -->
+  <nav class="sidebar-nav" aria-label="Main navigation">
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html" class="sidebar-link" data-page="dashboard" aria-label="Dashboard">
+          <i data-lucide="grid-2x2" class="sidebar-icon"></i>
+          <span class="sidebar-text">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="forms.html" class="sidebar-link" data-page="forms" aria-label="Forms">
+          <i data-lucide="file-text" class="sidebar-icon"></i>
+          <span class="sidebar-text">Forms</span>
+        </a>
+      </li>
+      <li>
+        <a href="responses.html" class="sidebar-link" data-page="responses" aria-label="Responses">
+          <i data-lucide="message-square" class="sidebar-icon"></i>
+          <span class="sidebar-text">Responses</span>
+        </a>
+      </li>
+      <li>
+        <a href="analysis.html" class="sidebar-link" data-page="analysis" aria-label="Analysis">
+          <i data-lucide="bar-chart-2" class="sidebar-icon"></i>
+          <span class="sidebar-text">Analysis</span>
+        </a>
+      </li>
+      <li>
+        <a href="chat.html" class="sidebar-link" data-page="chat" aria-label="AI Chat">
+          <i data-lucide="bot" class="sidebar-icon"></i>
+          <span class="sidebar-text">AI Chat</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html" class="sidebar-link" data-page="settings" aria-label="Settings">
+          <i data-lucide="settings" class="sidebar-icon"></i>
+          <span class="sidebar-text">Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── Logout ─────────────────────────────────────────────────────────── -->
+  <div class="sidebar-footer">
+    <button class="sidebar-link sidebar-logout" id="logout-btn" aria-label="Log out"
+      onclick="import('../js/config.js').then(m => m.logout())">
+      <i data-lucide="log-out" class="sidebar-icon"></i>
+      <span class="sidebar-text">Log Out</span>
+    </button>
+  </div>
+
+</aside>
+
+<!-- ── Styles ──────────────────────────────────────────────────────────────
+     These will eventually move into main.css once all pages are built.
+     Kept here for now so the sidebar is self-contained.
+──────────────────────────────────────────────────────────────────────────── -->
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--bg-raised);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    padding: 1.25rem 0.75rem;
+    overflow-y: auto;
+  }
+
+  /* Header / Brand */
+  .sidebar-header {
+    padding: 0 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .sidebar-logo img {
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .sidebar-brand {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  /* Nav list */
+  .sidebar-nav {
+    flex: 1;
+  }
+
+  .sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  /* Individual link / button */
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+    /* Reset button defaults */
+    border: none;
+    background: none;
+    width: 100%;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    text-align: left;
+  }
+
+  .sidebar-link:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .sidebar-link.active {
+    background: var(--gradient-subtle);
+    color: var(--primary-light);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+  }
+
+  /* Lucide icon sizing */
+  .sidebar-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke-width: 2;
+  }
+
+  /* Footer / logout */
+  .sidebar-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logout {
+    color: var(--text-muted);
+  }
+
+  .sidebar-logout:hover {
+    color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  /* ── Main content offset ─────────────────────────────────────────────── */
+  .main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar backdrop (mobile tap-to-close overlay) ─────────────────── */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 49;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    /* Sidebar slides in from left — NOT display:none */
+    .sidebar {
+      display: flex !important;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.sidebar-open .sidebar {
+      transform: translateX(0);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.5);
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+      display: block;
+    }
+
+    .main-content {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<!-- Sidebar backdrop element — injected into body via JS after load -->
+<!-- ── Active page highlight + mobile close-on-link behavior ──────────────────
+     NOTE: Inline <script> inside innerHTML is NOT executed by the browser.
+     This function is called explicitly by loadComponent() after injection.
+──────────────────────────────────────────────────────────────────────────── -->
+<script>
+  window.__markActiveSidebarLink = function() {
+    const path = window.location.pathname;
+    document.querySelectorAll('.sidebar-link[data-page]').forEach(link => {
+      const page = link.dataset.page;
+      // Match: /pages/forms.html → 'forms', /pages/dashboard.html → 'dashboard'
+      if (path.includes(page)) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  };
+
+  // Run immediately — works when sidebar.html is loaded as a standalone file (non-innerHTML path)
+  if (document.querySelector('.sidebar-link[data-page]')) {
+    window.__markActiveSidebarLink();
+  }
+
+  // ── Backdrop + mobile close-on-link-click ──────────────────────────────
+  (function setupMobileSidebar() {
+    // Inject backdrop if not already present
+    if (!document.getElementById('sidebar-backdrop')) {
+      const backdrop = document.createElement('div');
+      backdrop.className = 'sidebar-backdrop';
+      backdrop.id = 'sidebar-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.addEventListener('click', () => {
+        document.body.classList.remove('sidebar-open');
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    // Close sidebar when any nav link is clicked (on mobile)
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          document.body.classList.remove('sidebar-open');
+        }
+      });
+    });
+  })();
+</script>

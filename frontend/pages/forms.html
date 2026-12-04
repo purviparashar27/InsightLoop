@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms — InsightLoop</title>
+  <meta name="description" content="Create and manage your InsightLoop feedback forms. Generate QR codes for instant customer feedback collection.">
+
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/forms.css">
+</head>
+
+<body>
+
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <div id="navbar-container"></div>
+
+    <div class="page-content">
+
+      <!-- ═══════════════════════════════════════════════════════════
+           PAGE HEADER
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="forms-header">
+        <div class="forms-header-left">
+          <h1>
+            <i data-lucide="file-text"></i>
+            Your Forms
+          </h1>
+          <p>Create feedback forms, generate QR codes, and track responses.</p>
+          <!-- Stat pills — populated by JS -->
+          <div class="forms-stat-pills" id="forms-stat-pills">
+            <span class="stat-pill primary skeleton" style="width:100px;height:26px;"></span>
+            <span class="stat-pill success skeleton" style="width:120px;height:26px;"></span>
+            <span class="stat-pill info skeleton"    style="width:110px;height:26px;"></span>
+          </div>
+        </div>
+
+        <button class="btn-brand" id="btn-open-create" aria-label="Create new form">
+          <i data-lucide="plus" style="width:16px;height:16px;"></i>
+          Create Form
+        </button>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           FORMS GRID — tiles injected by JS
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="forms-grid" id="forms-grid">
+        <!-- Skeleton tiles while loading -->
+        <div class="form-tile-skeleton skeleton"></div>
+        <div class="form-tile-skeleton skeleton"></div>
+        <div class="form-tile-skeleton skeleton"></div>
+        <div class="form-tile-skeleton skeleton"></div>
+      </div>
+
+    </div><!-- /.page-content -->
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL 1 — CREATE FORM
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="createFormModal" tabindex="-1" aria-labelledby="createFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="createFormModalLabel">
+            <i data-lucide="file-plus-2"></i>
+            Create Feedback Form
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Alert -->
+          <div id="create-alert" style="display:none;" class="mb-3"></div>
+
+          <!-- Title -->
+          <div class="form-group">
+            <label for="form-title" class="form-label">Form Title *</label>
+            <input type="text" id="form-title" class="form-input"
+              placeholder="e.g. Dine-in Experience Survey" maxlength="100" required>
+            <div class="char-counter"><span id="title-count">0</span>/100</div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="form-desc" class="form-label">Description</label>
+            <textarea id="form-desc" class="form-input" rows="2"
+              placeholder="Tell customers what this form is about..." maxlength="300"
+              style="resize:vertical;"></textarea>
+            <div class="char-counter"><span id="desc-count">0</span>/300</div>
+          </div>
+
+          <!-- Questions section -->
+          <div class="questions-section-label">
+            Questions
+            <span id="q-count-label">0 added</span>
+          </div>
+
+          <!-- Question blocks container -->
+          <div id="questions-list"></div>
+
+          <!-- + Add Question button + custom dropdown -->
+          <div class="add-question-wrap">
+            <button type="button" class="btn-add-question" id="btn-add-q" aria-haspopup="true" aria-expanded="false">
+              <i data-lucide="plus" style="width:14px;height:14px;"></i>
+              Add Question
+              <i data-lucide="chevron-down" class="chevron" style="width:14px;height:14px;"></i>
+            </button>
+
+            <!-- Custom dropdown panel -->
+            <div class="question-type-dropdown" id="q-type-dropdown" role="menu">
+              <div class="dropdown-header">Choose Question Type</div>
+
+              <!-- Rating option -->
+              <div class="qtype-option" data-type="rating" role="menuitem" tabindex="0">
+                <div class="qtype-icon rating"><i data-lucide="star"></i></div>
+                <div class="qtype-info">
+                  <div class="qtype-name">Rating Question</div>
+                  <div class="qtype-remaining" id="remaining-rating">3 of 3 remaining</div>
+                </div>
+              </div>
+
+              <!-- Text option -->
+              <div class="qtype-option" data-type="text" role="menuitem" tabindex="0">
+                <div class="qtype-icon text"><i data-lucide="message-square"></i></div>
+                <div class="qtype-info">
+                  <div class="qtype-name">Text Question</div>
+                  <div class="qtype-remaining" id="remaining-text">2 of 2 remaining</div>
+                </div>
+              </div>
+
+              <!-- Yes/No option -->
+              <div class="qtype-option" data-type="yesno" role="menuitem" tabindex="0">
+                <div class="qtype-icon yesno"><i data-lucide="check-circle-2"></i></div>
+                <div class="qtype-info">
+                  <div class="qtype-name">Yes / No Question</div>
+                  <div class="qtype-remaining" id="remaining-yesno">1 of 1 remaining</div>
+                </div>
+              </div>
+            </div>
+          </div><!-- /.add-question-wrap -->
+
+        </div><!-- /.modal-body -->
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-brand" id="btn-submit-create">
+            <i data-lucide="check" style="width:15px;height:15px;"></i>
+            Create Form
+          </button>
+        </div>
+
+      </div><!-- /.modal-content -->
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL 2 — VIEW FORM (read-only)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="viewFormModal" tabindex="-1" aria-labelledby="viewFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="viewFormModalLabel">
+            <i data-lucide="eye"></i>
+            Form Preview
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body" id="view-form-body">
+          <!-- Populated by openViewModal() -->
+          <div class="text-center py-4">
+            <div class="skeleton" style="height:18px;width:60%;border-radius:4px;margin:0 auto 1rem;"></div>
+            <div class="skeleton" style="height:14px;width:80%;border-radius:4px;margin:0 auto;"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-bs-dismiss="modal">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL 3 — QR CODE
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="qrModalLabel">
+            <i data-lucide="qr-code"></i>
+            QR Code
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="qr-modal-body" id="qr-modal-body">
+          <!-- Populated by openQRModal() -->
+          <div class="skeleton" style="width:180px;height:180px;border-radius:12px;"></div>
+          <div class="skeleton" style="height:14px;width:240px;border-radius:4px;"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL 4 — DELETE CONFIRM
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteModalLabel" style="color:var(--danger);">
+            <i data-lucide="trash-2"></i>
+            Delete Form
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="delete-warning-box">
+            <i data-lucide="alert-triangle"></i>
+            <p id="delete-warning-text">
+              This action <strong>cannot be undone</strong>. Deleting this form will also permanently
+              delete <strong>all responses</strong> associated with it.
+            </p>
+          </div>
+          <p style="font-size:0.8125rem;color:var(--text-muted);margin-top:0.75rem;">
+            Are you sure you want to delete <strong id="delete-form-name" style="color:var(--text-primary);"></strong>?
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-danger" id="btn-confirm-delete">
+            <i data-lucide="trash-2"></i>
+            Delete Form
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Scripts ──────────────────────────────────────────────────────────────
+       Load order:
+         1. Bootstrap JS (modals)
+         2. Lucide Icons
+         3. QRCode.js (client-side QR generation)
+         4. forms.js (our module)
+  ──────────────────────────────────────────────────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="../js/forms.js"></script>
+
+</body>
+
+</html>

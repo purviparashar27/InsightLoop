@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightLoop — AI-Powered Customer Feedback Intelligence</title>
+  <meta name="description"
+    content="Turn customer feedback into actionable intelligence. InsightLoop uses AI to analyze feedback in real-time, detect sentiment, and help you make data-driven decisions.">
+
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <nav class="landing-nav" id="landing-nav">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <img src="assets/images/logo.png" alt="InsightLoop">
+        <span>Insight<span class="text-gradient">Loop</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#stats">Impact</a></li>
+        <li><a href="#cta">Get Started</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="pages/login.html" class="btn-ghost">Log In</a>
+        <a href="pages/register.html" class="btn-brand">Get Started Free</a>
+      </div>
+
+      <!-- Hamburger — visible only on mobile via CSS -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-nav-header">
+      <a href="/" class="logo"
+        style="font-size:1.125rem;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:0.625rem;text-decoration:none;">
+        <img src="assets/images/logo.png" alt="InsightLoop" style="width:30px;height:30px;border-radius:4px;">
+        Insight<span class="text-gradient">Loop</span>
+      </a>
+      <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="mobile-nav-links">
+      <li><a href="#features" onclick="closeMobileNav()">Features</a></li>
+      <li><a href="#how-it-works" onclick="closeMobileNav()">How It Works</a></li>
+      <li><a href="#stats" onclick="closeMobileNav()">Impact</a></li>
+      <li><a href="#cta" onclick="closeMobileNav()">Get Started</a></li>
+    </ul>
+
+    <div class="mobile-nav-actions">
+      <a href="pages/login.html" class="btn-ghost">Log In</a>
+      <a href="pages/register.html" class="btn-brand">Get Started Free</a>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        AI-Powered Feedback Intelligence
+      </div>
+
+      <h1>
+        Turn Customer Feedback Into
+        <span class="text-gradient">Actionable Insights</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Collect feedback via QR codes, let AI analyze sentiment and urgency in real-time, and chat with your data to
+        make smarter business decisions.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="pages/register.html" class="btn-brand">
+          Start Free Today
+          <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+        </a>
+        <a href="#features" class="btn-ghost">See How It Works</a>
+      </div>
+
+      <!-- Live pulse indicators — purely visual -->
+      <div class="hero-indicators">
+        <div class="indicator">
+          <span class="indicator-dot success"></span>
+          <span>AI Analysis Active</span>
+        </div>
+        <div class="indicator">
+          <span class="indicator-dot warning"></span>
+          <span>2 Alerts Detected</span>
+        </div>
+        <div class="indicator">
+          <span class="indicator-dot info"></span>
+          <span>Live Feedback Streaming</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SOCIAL PROOF TICKER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><i data-lucide="star"></i> "Complaints dropped 40% in 2 weeks" — Café Owner</span>
+      <span class="ticker-item"><i data-lucide="trending-up"></i> 1,200+ feedback responses analyzed today</span>
+      <span class="ticker-item"><i data-lucide="zap"></i> AI detects urgency in under 3 seconds</span>
+      <span class="ticker-item"><i data-lucide="message-circle"></i> "Best decision we made for our restaurant" — Chain
+        Manager</span>
+      <span class="ticker-item"><i data-lucide="shield-check"></i> 98.7% sentiment accuracy</span>
+      <span class="ticker-item"><i data-lucide="star"></i> "Complaints dropped 40% in 2 weeks" — Café Owner</span>
+      <span class="ticker-item"><i data-lucide="trending-up"></i> 1,200+ feedback responses analyzed today</span>
+      <span class="ticker-item"><i data-lucide="zap"></i> AI detects urgency in under 3 seconds</span>
+      <span class="ticker-item"><i data-lucide="message-circle"></i> "Best decision we made for our restaurant" — Chain
+        Manager</span>
+      <span class="ticker-item"><i data-lucide="shield-check"></i> 98.7% sentiment accuracy</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FEATURES
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="features" id="features">
+    <div class="section-header reveal">
+      <span class="section-tag">Features</span>
+      <h2>Everything You Need to Understand Your Customers</h2>
+      <p>From collection to conversation — a complete feedback intelligence pipeline.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap">
+          <i data-lucide="layout-template"></i>
+        </div>
+        <div class="feature-body">
+          <h3>Dynamic Form Builder</h3>
+          <p>Create feedback forms with ratings, text fields, and yes/no questions. Each form gets a unique QR code
+            customers can scan instantly.</p>
+          <span class="feature-tag">QR Generated Automatically</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap accent">
+          <i data-lucide="brain-circuit"></i>
+        </div>
+        <div class="feature-body">
+          <h3>AI Sentiment Analysis</h3>
+          <p>Every response analyzed in real-time — detecting sentiment, urgency, key topics, and complaint flags with
+            zero manual effort.</p>
+          <span class="feature-tag">Powered by LangGraph</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap success">
+          <i data-lucide="bot"></i>
+        </div>
+        <div class="feature-body">
+          <h3>Chat With Your Data</h3>
+          <p>Ask anything in plain English — "What are the top complaints this month?" Get instant, cited answers backed
+            by real customer feedback.</p>
+          <span class="feature-tag">Context-Aware AI Chat</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap warning">
+          <i data-lucide="area-chart"></i>
+        </div>
+        <div class="feature-body">
+          <h3>Real-Time Dashboard</h3>
+          <p>Sentiment trends, urgency breakdowns, and response volumes — all at a glance. See what's worsening before
+            it becomes a crisis.</p>
+          <span class="feature-tag">Live Analytics</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap danger">
+          <i data-lucide="bell-ring"></i>
+        </div>
+        <div class="feature-body">
+          <h3>Smart Alerts</h3>
+          <p>Get notified the moment high-urgency complaints spike. No more discovering bad reviews days after they
+            happened.</p>
+          <span class="feature-tag">Instant Notifications</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap info">
+          <i data-lucide="scan-qr-code"></i>
+        </div>
+        <div class="feature-body">
+          <h3>QR Code Collection</h3>
+          <p>Print QR codes for tables, receipts, or walls. Customers scan, fill a short form, and you get AI-analyzed
+            insights in seconds.</p>
+          <span class="feature-tag">Zero-friction Collection</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       STATS STRIP
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="stats-strip" id="stats">
+    <div class="stats-inner reveal">
+      <div class="stat-item">
+        <span class="stat-number" data-target="98">0</span><span class="stat-unit">%</span>
+        <span class="stat-label">Sentiment Accuracy</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="3">0</span><span class="stat-unit">s</span>
+        <span class="stat-label">Avg Analysis Time</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="40">0</span><span class="stat-unit">%</span>
+        <span class="stat-label">Fewer Missed Complaints</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="2">0</span><span class="stat-unit">min</span>
+        <span class="stat-label">Setup Time</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HOW IT WORKS
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header reveal">
+      <span class="section-tag">How It Works</span>
+      <h2>Three Steps to Smarter Decisions</h2>
+      <p>Set up in minutes. Start getting insights from day one.</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-number">01</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-icon">
+            <i data-lucide="file-plus-2"></i>
+          </div>
+          <h3>Create Your Feedback Form</h3>
+          <p>Design your form with ratings, text responses, and yes/no questions. A unique QR code is generated
+            automatically — print it, share it, or embed it anywhere.</p>
+          <ul class="step-bullets">
+            <li><i data-lucide="check-circle-2"></i> Multiple question types</li>
+            <li><i data-lucide="check-circle-2"></i> Instant QR code generation</li>
+            <li><i data-lucide="check-circle-2"></i> Set up in under 2 minutes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-number">02</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-icon accent">
+            <i data-lucide="cpu"></i>
+          </div>
+          <h3>Collect &amp; Analyze Automatically</h3>
+          <p>Customers scan the QR code and fill the form. The AI pipeline processes every response instantly —
+            extracting sentiment, urgency, topics, and key phrases. No manual tagging, ever.</p>
+          <ul class="step-bullets">
+            <li><i data-lucide="check-circle-2"></i> Real-time AI processing</li>
+            <li><i data-lucide="check-circle-2"></i> Sentiment &amp; urgency detection</li>
+            <li><i data-lucide="check-circle-2"></i> Auto complaint flagging</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-number">03</div>
+        </div>
+        <div class="step-content">
+          <div class="step-icon success">
+            <i data-lucide="message-square-dot"></i>
+          </div>
+          <h3>Chat, Decide, Improve</h3>
+          <p>Open the AI chat and ask anything about your feedback data. Get cited, data-backed answers in seconds — and
+            watch your business improve with every insight.</p>
+          <ul class="step-bullets">
+            <li><i data-lucide="check-circle-2"></i> Plain English questions</li>
+            <li><i data-lucide="check-circle-2"></i> Cited, evidence-backed answers</li>
+            <li><i data-lucide="check-circle-2"></i> Tracks improvements over time</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CTA
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="cta-section" id="cta">
+    <div class="cta-box reveal">
+      <div class="cta-bg-orbs">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+      </div>
+      <div class="cta-content">
+        <span class="section-tag">Get Started Today</span>
+        <h2>Ready to Listen to What Your Customers Are Really Saying?</h2>
+        <p>Set up your first feedback form in under 2 minutes. No credit card required.</p>
+        <div class="cta-buttons">
+          <a href="pages/register.html" class="btn-brand">
+            Create Free Account
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+          <a href="pages/login.html" class="btn-ghost">Already have an account?</a>
+        </div>
+        <div class="cta-trust">
+          <span><i data-lucide="shield-check"></i> No credit card</span>
+          <span><i data-lucide="clock"></i> 2-minute setup</span>
+          <span><i data-lucide="lock"></i> Data stays private</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="InsightLoop" width="28">
+        <span>Insight<span class="text-gradient">Loop</span></span>
+      </div>
+      <p>&copy; 2026 InsightLoop. Built for smarter business decisions.</p>
+      <div class="footer-links">
+        <a href="pages/login.html">Login</a>
+        <a href="pages/register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/landing.js"></script>
+
+  <script>
+    // ── Mobile nav drawer ─────────────────────────────────────────────────────
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const hamburger = document.getElementById('nav-hamburger');
+    const closeBtn = document.getElementById('mobile-nav-close');
+
+    function openMobileNav() {
+      drawer.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      drawer.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger?.addEventListener('click', openMobileNav);
+    closeBtn?.addEventListener('click', closeMobileNav);
+
+    // Close on ESC
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileNav(); });
+  </script>
+
+</body>
+
+</html>

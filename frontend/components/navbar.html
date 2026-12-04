@@ -1,0 +1,208 @@
+<!--
+  InsightLoop — Top Navbar Component
+  =====================================
+  Injected into every authenticated page via loadComponent().
+  
+  Displays:
+    - Current page title (read from the parent page's <title> tag)
+    - Alert bell with unread badge (badge count set by dashboard.js)
+    - Business name from localStorage
+    
+  The alert bell links to the alerts section on the dashboard page.
+  On other pages it links back to dashboard.html#alerts.
+-->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+
+    <!-- ── Hamburger — mobile only ────────────────────────────────────── -->
+    <button class="topbar-hamburger" id="topbar-hamburger" aria-label="Open sidebar"
+      onclick="document.body.classList.toggle('sidebar-open')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+
+    <!-- ── Page Title ──────────────────────────────────────────────────── -->
+    <h2 class="topbar-title" id="page-title"></h2>
+
+    <!-- ── Right-side actions ─────────────────────────────────────────── -->
+    <div class="topbar-actions">
+
+      <!-- Alert bell — badge count is updated by dashboard.js -->
+      <a href="dashboard.html#section-alerts" class="topbar-bell" id="topbar-bell" aria-label="View alerts">
+        <i data-lucide="bell"></i>
+        <!-- Hidden by default; shown + populated by dashboard.js when unread > 0 -->
+        <span class="topbar-bell-badge" id="topbar-alert-badge" style="display:none;">0</span>
+      </a>
+
+      <!-- Business name -->
+      <div class="topbar-user">
+        <i data-lucide="user-circle" style="width:16px;height:16px;"></i>
+        <span id="topbar-user-name"></span>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    height: var(--navbar-height);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-base);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .topbar-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  /* Alert bell */
+  .topbar-bell {
+    position: relative;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    transition: color var(--duration-fast);
+  }
+
+  .topbar-bell:hover {
+    color: var(--text-primary);
+  }
+
+  .topbar-bell svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .topbar-bell-badge {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    background: var(--danger);
+    color: white;
+    font-size: 0.625rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    line-height: 1;
+  }
+
+  /* Hamburger button — hidden on desktop, shown on mobile */
+  .topbar-hamburger {
+    display: none;
+    background: none;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-md);
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all var(--duration-fast);
+  }
+
+  .topbar-hamburger:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .topbar-hamburger svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .topbar-hamburger {
+      display: flex;
+    }
+
+    .topbar-title {
+      font-size: 0.9375rem;
+    }
+
+    .topbar-user span {
+      display: none;
+    }
+
+    /* Hide name text, keep icon */
+  }
+
+  /* Business name */
+  .topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.813rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  (function initNavbar() {
+    // Set page title from the <title> tag (strip " — InsightLoop" suffix)
+    const titleEl = document.getElementById('page-title');
+    if (titleEl) {
+      const rawTitle = document.title || '';
+      titleEl.textContent = rawTitle.split('—')[0].trim();
+    }
+
+    // Set business name from localStorage (written by auth.js on login)
+    const nameEl = document.getElementById('topbar-user-name');
+    if (nameEl) {
+      try {
+        const user = JSON.parse(localStorage.getItem('insightloop_user') || '{}');
+        nameEl.textContent = user.name || '';
+      } catch {
+        // Non-critical — just leave it blank
+      }
+    }
+  })();
+</script>
+<script>
+  // Hamburger sidebar toggle (safe fallback - runs after component injection)
+  (function () {
+    var btn = document.getElementById('topbar-hamburger');
+    if (btn && !btn._hamburgerBound) {
+      btn._hamburgerBound = true;
+      btn.addEventListener('click', function () {
+        document.body.classList.toggle('sidebar-open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') document.body.classList.remove('sidebar-open');
+      });
+    }
+  })();
+</script>

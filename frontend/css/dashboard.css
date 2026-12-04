@@ -1,0 +1,843 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   InsightLoop — Dashboard Page Styles
+   ═══════════════════════════════════════════════════════════════════════════
+   All styles specific to pages/dashboard.html.
+   Depends on: css/main.css (design tokens must be loaded first).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+
+/* ── Page Layout ───────────────────────────────────────────────────────────── */
+
+.page-content {
+  padding: 2rem;
+  max-width: var(--content-max-width);
+}
+
+/* Section spacing — every major section gets a consistent gap */
+.dashboard-section {
+  margin-bottom: 2.5rem;
+}
+
+/* Section header row (title + optional action button) */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.section-action {
+  font-size: 0.813rem;
+  font-weight: 500;
+  color: var(--primary-light);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: color var(--duration-fast);
+}
+
+.section-action:hover {
+  color: var(--accent-light);
+}
+
+.section-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* .skeleton is defined globally in main.css */
+
+.skeleton * {
+  visibility: hidden;
+}
+
+/* ── Chart Skeleton Shapes ─────────────────────────────────────────────────── */
+/* Line chart: stacked horizontal bars at varying heights to mimic line chart */
+.chart-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 1.5rem 1rem;
+  gap: 1rem;
+}
+
+.chart-skel-line {
+  border-radius: var(--radius-full) !important;
+  align-self: stretch;
+}
+
+/* Bar chart skeleton: horizontal bars of varying widths */
+.chart-skeleton-bars {
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.875rem;
+}
+
+.chart-skel-bar {
+  height: 22px !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+
+
+/* ── Error / Empty State ───────────────────────────────────────────────────── */
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 2rem;
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.state-box svg {
+  width: 36px;
+  height: 36px;
+  opacity: 0.5;
+}
+
+.state-box p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.state-box.error {
+  border-color: rgba(239, 68, 68, 0.25);
+  color: var(--danger);
+}
+
+.state-box.error svg {
+  color: var(--danger);
+  opacity: 0.7;
+}
+
+.state-box .state-cta {
+  margin-top: 0.25rem;
+  font-size: 0.813rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+.state-box .state-cta:hover {
+  color: var(--accent-light);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION A — Stat Cards
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-top: 2px solid transparent;   /* accent top on hover */
+  border-radius: var(--radius-xl);
+  padding: 1.375rem 1.25rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out),
+              border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+  cursor: default;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-top-color: var(--primary);
+  border-color: var(--border-hover);
+  border-top-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card.clickable { cursor: pointer; }
+
+/* ── Top row: icon + badge ─────────────────────────────────────────────────── */
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+/* Rounded square icon wrapper */
+.stat-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-subtle);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  flex-shrink: 0;
+}
+
+.stat-card-icon svg {
+  width: 17px;
+  height: 17px;
+  color: var(--primary-light);
+}
+
+/* Alert count badge */
+.stat-badge {
+  background: var(--danger);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  animation: pulseBadge 2s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(239,68,68,0); }
+}
+
+/* ── Big value number ──────────────────────────────────────────────────────── */
+.stat-card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card-value.danger { color: var(--danger); }
+
+/* ── Bottom row: label + context/delta ─────────────────────────────────────── */
+.stat-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.stat-card-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stat-card-context {
+  font-size: 0.688rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-radius: var(--radius-full);
+  padding: 0.15rem 0.5rem;
+  white-space: nowrap;
+}
+
+/* Delta indicator (positive rate card) */
+.stat-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.688rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.stat-delta.up   { color: var(--success); background: var(--success-bg); }
+.stat-delta.down { color: var(--danger);  background: var(--danger-bg);  }
+
+.stat-delta svg { width: 12px; height: 12px; }
+
+/* ── Skeleton state ────────────────────────────────────────────────────────── */
+.stat-card.skeleton {
+  height: 140px;
+  border-top-color: transparent;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION B + C — Trend Chart & Urgency Donut (side by side)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  /* trend gets most space, donut is fixed width */
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Shared card wrapper for chart sections */
+.chart-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+}
+
+/* Period tab switcher (7d / 30d / 90d) */
+.period-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 3px;
+}
+
+.period-tab {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius-md) - 2px);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.period-tab:hover {
+  color: var(--text-secondary);
+}
+
+.period-tab.active {
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Canvas container — fixed height so chart doesn't grow on data change */
+.chart-canvas-wrapper {
+  position: relative;
+  height: 240px;
+  margin-top: 1.25rem;
+}
+
+/* Urgency donut — centered canvas */
+.donut-canvas-wrapper {
+  position: relative;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Donut legend */
+.donut-legend {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.donut-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.813rem;
+}
+
+.donut-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.donut-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.donut-legend-right {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.813rem;
+}
+
+.donut-legend-pct {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION D — Top Topics Bar Chart
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.topics-canvas-wrapper {
+  position: relative;
+  height: 220px;
+  margin-top: 1rem;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION E — Form Performance Table
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.table-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  /* clips table corners */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.813rem;
+}
+
+.data-table thead th {
+  padding: 0.875rem 1.25rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 1rem 1.25rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Form name cell */
+.table-form-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.688rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-pill.active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-pill.inactive {
+  background: var(--bg-hover);
+  color: var(--text-muted);
+}
+
+/* Sentiment/percentage colored text */
+.pct-positive {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.pct-negative {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.pct-neutral {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.complaint-count {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* View action link */
+.table-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: color var(--duration-fast);
+  white-space: nowrap;
+}
+
+.table-action:hover {
+  color: var(--accent-light);
+}
+
+.table-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION F — Recent Responses Table
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Sentiment & Urgency badge pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: 0.688rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* Sentiment */
+.badge-positive {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-neutral {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-negative {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Urgency */
+.badge-low {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.badge-medium {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-high {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Summary cell — truncated with ellipsis, full on hover via title attr */
+.summary-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION G — Alerts Panel
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.alerts-panel {
+  background: var(--bg-raised);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.alerts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: var(--danger-bg);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.alerts-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.alerts-header-left svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* "Mark All as Read" button */
+.btn-mark-all {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--danger);
+  background: none;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  padding: 0.375rem 0.875rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all var(--duration-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.btn-mark-all:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.btn-mark-all svg {
+  width: 13px;
+  height: 13px;
+}
+
+.alerts-list {
+  padding: 0.5rem 0;
+}
+
+/* Individual alert card */
+.alert-card {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: opacity 0.3s ease, max-height 0.4s ease;
+  overflow: hidden;
+}
+
+.alert-card:last-child {
+  border-bottom: none;
+}
+
+.alert-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.alert-card-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--danger);
+}
+
+.alert-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-type {
+  font-size: 0.688rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--danger);
+  margin-bottom: 0.25rem;
+}
+
+.alert-message {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.alert-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alert-form-name {
+  font-weight: 500;
+}
+
+/* "Mark as Read" dismiss button */
+.btn-dismiss {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all var(--duration-fast);
+  white-space: nowrap;
+}
+
+.btn-dismiss:hover {
+  color: var(--success);
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.btn-dismiss svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Slide-out animation when an alert is dismissed */
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    max-height: 200px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  to {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.alert-card.dismissed {
+  animation: slideOut 0.35s var(--ease-out) forwards;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Responsive Breakpoints
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Large desktop — 6 stat cards stay in a row */
+@media (max-width: 1400px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+
+  /* Trend + donut stack vertically on mid screens */
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tables: horizontal scroll on small screens */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 1.25rem;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+
+  .data-table {
+    min-width: 600px;
+  }
+
+  .chart-canvas-wrapper {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-card-value {
+    font-size: 1.5rem;
+  }
+}
+/* chart-row + table scroll � mobile */
+@media (max-width: 768px) {
+  .chart-row { grid-template-columns: 1fr !important; }
+  .section-title-row { flex-wrap: wrap; gap: 0.5rem; }
+}
+
